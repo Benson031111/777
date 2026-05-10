@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首爾・釜山 韓國旅遊完全指南</title>
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            950: '#030b18',
+            900: '#060e1f',
+            800: '#0a1628',
+            700: '#0f2144',
+            600: '#152d5e',
+            500: '#1a3460',
+            400: '#243f75',
+          },
+          gold: {
+            950: '#3d2800',
+            800: '#6b4a10',
+            700: '#8a6d2a',
+            600: '#a88836',
+            500: '#c9a84c',
+            400: '#dfc26a',
+            300: '#e8c97a',
+            200: '#f0d99a',
+            100: '#f5e6c0',
+            50:  '#faf5e8',
+          }
+        },
+        fontFamily: {
+          serif: ['"Noto Serif TC"', 'serif'],
+          sans:  ['"Noto Sans TC"', 'sans-serif'],
+        },
+        backgroundImage: {
+          'grid-gold': 'linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px)',
+        },
+        backgroundSize: {
+          'grid': '60px 60px',
+        },
+        keyframes: {
+          fadeInDown: {
+            '0%':   { opacity: '0', transform: 'translateY(-16px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+          },
+          fadeInUp: {
+            '0%':   { opacity: '0', transform: 'translateY(20px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+          },
+          scrollPulse: {
+            '0%, 100%': { opacity: '0.3' },
+            '50%':      { opacity: '1' },
+          },
+          shimmer: {
+            '0%':   { backgroundPosition: '-200% center' },
+            '100%': { backgroundPosition: '200% center' },
+          },
+        },
+        animation: {
+          'fade-in-down': 'fadeInDown 0.8s ease both',
+          'fade-in-up':   'fadeInUp 0.9s ease both',
+          'fade-in-up-2': 'fadeInUp 0.9s ease 0.15s both',
+          'fade-in-up-3': 'fadeInUp 0.9s ease 0.3s both',
+          'scroll-pulse': 'scrollPulse 2s ease-in-out infinite',
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  /* Custom styles that complement Tailwind */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #060e1f; }
+  ::-webkit-scrollbar-thumb { background: #8a6d2a; border-radius: 3px; }
+
+  .gold-border-glow {
+    box-shadow: 0 0 0 1px rgba(201,168,76,0.25), 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  .card-hover {
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 24px rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.55) !important;
+  }
+
+  .card-hover:hover .card-top-line {
+    opacity: 1;
+  }
+
+  .card-top-line {
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+
+  .tab-btn {
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .tab-btn.active {
+    color: #c9a84c;
+    border-bottom-color: #c9a84c;
+  }
+
+  .list-row {
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .list-row:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(201,168,76,0.28);
+  }
+
+  .phrase-card {
+    transition: transform 0.18s, border-color 0.18s;
+  }
+  .phrase-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201,168,76,0.55);
+  }
+
+  .hero-grid {
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(120deg, #c9a84c 0%, #f0d99a 40%, #c9a84c 60%, #8a6d2a 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .section-panel { display: none; }
+  .section-panel.active { display: block; animation: fadeInUp 0.4s ease; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body class="bg-navy-900 text-gray-200 font-sans antialiased overflow-x-hidden">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 py-24 overflow-hidden"
+        style="background: radial-gradient(ellipse 900px 600px at 30% 20%, rgba(26,52,96,0.85) 0%, #060e1f 70%);">
+
+  <!-- Grid overlay -->
+  <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+
+  <!-- Glow blobs -->
+  <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full pointer-events-none"
+       style="background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);"></div>
+  <div class="absolute top-10 left-10 w-64 h-64 rounded-full pointer-events-none"
+       style="background: radial-gradient(circle, rgba(26,52,96,0.6) 0%, transparent 70%);"></div>
+
+  <!-- Eyebrow -->
+  <div class="animate-fade-in-down inline-flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase border border-gold-500/25 rounded-full px-5 py-2 mb-8">
+    <span class="w-4 h-px bg-gold-500/60"></span>
+    韓國旅遊完全指南
+    <span class="w-4 h-px bg-gold-500/60"></span>
+  </div>
+
+  <!-- Title -->
+  <h1 class="animate-fade-in-up font-serif font-black leading-tight mb-4">
+    <span class="block text-white" style="font-size: clamp(52px, 9vw, 96px);">首爾・釜山</span>
+    <span class="gold-shimmer block" style="font-size: clamp(28px, 5vw, 52px); margin-top: 6px;">Seoul · Busan</span>
+    <span class="block text-gold-500/70 font-light tracking-widest mt-3" style="font-size: clamp(12px, 2vw, 16px);">서울 · 부산 · 해운대</span>
+  </h1>
+
+  <p class="animate-fade-in-up-2 text-gray-400 font-light tracking-widest text-sm mb-12 mt-2">Korea's Ultimate Travel Companion</p>
+
+  <!-- Tags -->
+  <div class="animate-fade-in-up-3 flex flex-wrap justify-center gap-3 mb-16">
+    <span class="text-xs text-gold-300 bg-gold-500/8 border border-gold-500/25 rounded-full px-4 py-1.5 hover:bg-gold-500/15 transition-colors cursor-default">🍜 道地美食</span>
+    <span class="text-xs text-gold-300 bg-gold-500/8 border border-gold-500/25 rounded-full px-4 py-1.5 hover:bg-gold-500/15 transition-colors cursor-default">🌿 素食友善</span>
+    <span class="text-xs text-gold-300 bg-gold-500/8 border border-gold-500/25 rounded-full px-4 py-1.5 hover:bg-gold-500/15 transition-colors cursor-default">🛍️ 購物天堂</span>
+    <span class="text-xs text-gold-300 bg-gold-500/8 border border-gold-500/25 rounded-full px-4 py-1.5 hover:bg-gold-500/15 transition-colors cursor-default">📱 通訊導覽</span>
+    <span class="text-xs text-gold-300 bg-gold-500/8 border border-gold-500/25 rounded-full px-4 py-1.5 hover:bg-gold-500/15 transition-colors cursor-default">🙏 文化禮儀</span>
+    <span class="text-xs text-gold-300 bg-gold-500/8 border border-gold-500/25 rounded-full px-4 py-1.5 hover:bg-gold-500/15 transition-colors cursor-default">💱 匯率換算</span>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+    <span class="text-gray-600 text-xs tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-10 animate-scroll-pulse" style="background: linear-gradient(to bottom, #c9a84c, transparent);"></div>
+  </div>
+</header>
+
+<!-- ============================================================
+     STICKY NAV
+     ============================================================ -->
+<nav class="sticky top-0 z-50 flex items-center border-b border-gold-500/20 overflow-x-auto scrollbar-none"
+     style="background: rgba(9,20,38,0.96); backdrop-filter: blur(20px);">
+  <div class="flex-shrink-0 flex items-center h-14 px-6 border-r border-gold-500/20 font-serif text-gold-500 text-sm font-bold whitespace-nowrap">
+    🌊 旅遊指南
+  </div>
+  <div class="flex overflow-x-auto" style="scrollbar-width: none;">
+    <button onclick="switchTab('food', this)"    class="tab-btn active flex items-center gap-1.5 h-14 px-5 text-xs text-gray-400 border-b-2 border-transparent whitespace-nowrap font-sans">🍜 美食指南</button>
+    <button onclick="switchTab('veg', this)"     class="tab-btn flex items-center gap-1.5 h-14 px-5 text-xs text-gray-400 border-b-2 border-transparent whitespace-nowrap font-sans">🌿 素食選擇</button>
+    <button onclick="switchTab('shop', this)"    class="tab-btn flex items-center gap-1.5 h-14 px-5 text-xs text-gray-400 border-b-2 border-transparent whitespace-nowrap font-sans">🛍️ 購物指南</button>
+    <button onclick="switchTab('tel', this)"     class="tab-btn flex items-center gap-1.5 h-14 px-5 text-xs text-gray-400 border-b-2 border-transparent whitespace-nowrap font-sans">📱 通訊網路</button>
+    <button onclick="switchTab('lang', this)"    class="tab-btn flex items-center gap-1.5 h-14 px-5 text-xs text-gray-400 border-b-2 border-transparent whitespace-nowrap font-sans">🗣️ 語言溝通</button>
+    <button onclick="switchTab('etiq', this)"    class="tab-btn flex items-center gap-1.5 h-14 px-5 text-xs text-gray-400 border-b-2 border-transparent whitespace-nowrap font-sans">🙏 文化禮儀</button>
+    <button onclick="switchTab('currency', this)" class="tab-btn flex items-center gap-1.5 h-14 px-5 text-xs text-gray-400 border-b-2 border-transparent whitespace-nowrap font-sans">💱 匯率兌換</button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     CONTENT WRAPPER
+     ============================================================ -->
+<main class="max-w-5xl mx-auto px-6 py-14">
+
+  <!-- ============================
+       TAB: 美食指南
+       ============================ -->
+  <div id="food" class="section-panel active">
+    <!-- Header -->
+    <div class="mb-10">
+      <p class="text-gold-700 text-xs tracking-widest uppercase mb-2">Food Guide</p>
+      <h2 class="font-serif text-3xl font-bold text-gold-300 flex items-center gap-4 mb-3">
+        海雲台地區美食
+        <span class="flex-1 h-px bg-gradient-to-r from-gold-500/30 to-transparent"></span>
+      </h2>
+      <p class="text-gray-400 text-sm font-light max-w-xl">從庶民道地小吃到精緻高級料理，海雲台滿足每一位饕客的味蕾渴望</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <!-- Card 1 -->
+      <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-6 overflow-hidden">
+        <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+        <span class="text-3xl block mb-4">🏪</span>
+        <h3 class="font-serif text-gold-300 font-semibold text-base mb-2">海雲台傳統市場</h3>
+        <p class="text-gray-400 text-xs leading-relaxed font-light">最真實的釜山市井風情，各式道地小吃攤販林立，適合邊走邊吃，感受在地生活節奏</p>
+        <div class="mt-4 pt-3 border-t border-gold-500/15 text-gold-700 text-xs tracking-wide">道地小吃 · 現金為主</div>
+        <span class="inline-block mt-2 text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-3 py-0.5">平價首選</span>
+      </div>
+      <!-- Card 2 -->
+      <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-6 overflow-hidden">
+        <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+        <span class="text-3xl block mb-4">🌸</span>
+        <h3 class="font-serif text-gold-300 font-semibold text-base mb-2">冬柏島餐廳</h3>
+        <p class="text-gray-400 text-xs leading-relaxed font-light">坐擁絕美海景的高級料理餐廳群，適合慶生、紀念日等特殊場合的精緻韓式餐飲體驗</p>
+        <div class="mt-4 pt-3 border-t border-gold-500/15 text-gold-700 text-xs tracking-wide">高級料理 · 建議預訂</div>
+        <span class="inline-block mt-2 text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-3 py-0.5">特殊場合</span>
+      </div>
+      <!-- Card 3 -->
+      <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-6 overflow-hidden">
+        <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+        <span class="text-3xl block mb-4">🌍</span>
+        <h3 class="font-serif text-gold-300 font-semibold text-base mb-2">Centum City 美食街</h3>
+        <p class="text-gray-400 text-xs leading-relaxed font-light">新世界百貨內聚集多國料理，日韓歐美美食一站購足，購物疲憊後的最佳充電選擇</p>
+        <div class="mt-4 pt-3 border-t border-gold-500/15 text-gold-700 text-xs tracking-wide">國際料理 · 信用卡通用</div>
+        <span class="inline-block mt-2 text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-3 py-0.5">國際多元</span>
+      </div>
+    </div>
+
+    <!-- Tip -->
+    <div class="border-l-4 border-gold-500 bg-gold-500/5 border border-gold-500/20 rounded-r-xl p-4 text-sm text-gray-300 leading-relaxed" style="border-left-color: #c9a84c;">
+      <span class="text-gold-300 font-medium">🍺 釜山必吃推薦</span>｜別忘了嚐嚐釜山獨有的「밀면（蕎麥冷麵）」和「돼지국밥（豬肉湯飯）」，以及機張螃蟹料理——這些都是首爾吃不到的在地美味！
+    </div>
+  </div>
+
+  <!-- ============================
+       TAB: 素食選擇
+       ============================ -->
+  <div id="veg" class="section-panel">
+    <div class="mb-10">
+      <p class="text-gold-700 text-xs tracking-widest uppercase mb-2">Vegetarian Options</p>
+      <h2 class="font-serif text-3xl font-bold text-gold-300 flex items-center gap-4 mb-3">
+        素食選擇
+        <span class="flex-1 h-px bg-gradient-to-r from-gold-500/30 to-transparent"></span>
+      </h2>
+      <p class="text-gray-400 text-sm font-light max-w-xl">韓國素食選項近年大幅增加，以下是海雲台周邊最適合素食旅客的餐飲推薦</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+      <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-6 overflow-hidden">
+        <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+        <span class="text-3xl block mb-4">🏯</span>
+        <h3 class="font-serif text-gold-300 font-semibold mb-2">寺廟料理</h3>
+        <p class="text-gray-400 text-xs leading-relaxed font-light">海東龍宮寺周邊可找到傳統韓式寺廟料理，不含五辛，清淡自然，是最道地的韓國素食體驗</p>
+        <div class="mt-4 pt-3 border-t border-gold-500/15 text-gold-700 text-xs">海東龍宮寺周邊</div>
+        <span class="inline-block mt-2 text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-3 py-0.5">全素友善</span>
+      </div>
+      <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-6 overflow-hidden">
+        <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+        <span class="text-3xl block mb-4">🥣</span>
+        <h3 class="font-serif text-gold-300 font-semibold mb-2">韓式拌飯</h3>
+        <p class="text-gray-400 text-xs leading-relaxed font-light">以豐富蔬菜為主的石鍋拌飯，向店員指定「고기 빼주세요（請去掉肉）」即可，韓式芝麻油香氣撲鼻</p>
+        <div class="mt-4 pt-3 border-t border-gold-500/15 text-gold-700 text-xs">蔬菜為主 · 隨處可點</div>
+        <span class="inline-block mt-2 text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-3 py-0.5">易於點選</span>
+      </div>
+      <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-6 overflow-hidden">
+        <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+        <span class="text-3xl block mb-4">🫙</span>
+        <h3 class="font-serif text-gold-300 font-semibold mb-2">機張古村豆腐</h3>
+        <p class="text-gray-400 text-xs leading-relaxed font-light">機張地區的手工豆腐遠近馳名，嫩豆腐鍋、涼拌豆腐或炸豆腐都是素食旅客的絕佳選擇</p>
+        <div class="mt-4 pt-3 border-t border-gold-500/15 text-gold-700 text-xs">機張古村 · 韓國特色</div>
+        <span class="inline-block mt-2 text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-3 py-0.5">在地特產</span>
+      </div>
+      <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-6 overflow-hidden">
+        <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+        <span class="text-3xl block mb-4">🏪</span>
+        <h3 class="font-serif text-gold-300 font-semibold mb-2">蔬菜紫菜包飯</h3>
+        <p class="text-gray-400 text-xs leading-relaxed font-light">各大便利商店（GS25、CU、7-ELEVEN）均有蔬菜款紫菜包飯，24 小時隨時供應，方便快速</p>
+        <div class="mt-4 pt-3 border-t border-gold-500/15 text-gold-700 text-xs">便利商店 · 24小時</div>
+        <span class="inline-block mt-2 text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-3 py-0.5">隨時可得</span>
+      </div>
+    </div>
+
+    <div class="border-l-4 border-gold-500 bg-gold-500/5 border border-gold-500/20 rounded-r-xl p-4 text-sm text-gray-300 leading-relaxed">
+      <span class="text-gold-300 font-medium">💡 素食點餐小技巧</span>｜點餐時可說「채식주의자예요（我是素食者）」，或出示手機圖卡。部分韓式湯品使用海鮮高湯，點餐前務必確認。Papago APP 翻譯功能可即時協助溝通。
+    </div>
+  </div>
+
+  <!-- ============================
+       TAB: 購物指南
+       ============================ -->
+  <div id="shop" class="section-panel">
+    <div class="mb-10">
+      <p class="text-gold-700 text-xs tracking-widest uppercase mb-2">Shopping Guide</p>
+      <h2 class="font-serif text-3xl font-bold text-gold-300 flex items-center gap-4 mb-3">
+        購物指南
+        <span class="flex-1 h-px bg-gradient-to-r from-gold-500/30 to-transparent"></span>
+      </h2>
+      <p class="text-gray-400 text-sm font-light max-w-xl">從國際頂級精品到道地紀念品，釜山的購物版圖讓人應接不暇</p>
+    </div>
+
+    <!-- 購物熱點 -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase mb-4">
+        <span class="w-0.5 h-4 bg-gradient-to-b from-gold-500 to-gold-700 rounded-full"></span>
+        購物熱點
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-5 overflow-hidden">
+          <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+          <span class="text-2xl mb-3 block">🏬</span>
+          <h3 class="font-serif text-gold-300 font-semibold text-sm mb-2">樂天東釜山奧特萊斯</h3>
+          <ul class="text-gray-400 text-xs font-light space-y-1">
+            <li>· 國際精品 3–7 折優惠</li>
+            <li>· MCM、Gentle Monster 韓國品牌</li>
+            <li>· 📅 10:00–22:00</li>
+            <li>· 🚗 免費停車</li>
+          </ul>
+        </div>
+        <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-5 overflow-hidden">
+          <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+          <span class="text-2xl mb-3 block">✨</span>
+          <h3 class="font-serif text-gold-300 font-semibold text-sm mb-2">新世界百貨 Centum City</h3>
+          <ul class="text-gray-400 text-xs font-light space-y-1">
+            <li>· 世界最大百貨公司</li>
+            <li>· 歐美精品、韓國設計師品牌</li>
+            <li>· 📅 10:30–20:00</li>
+            <li>· 💳 全面刷卡</li>
+          </ul>
+        </div>
+        <div class="card-hover relative bg-navy-700 border border-gold-500/25 rounded-2xl p-5 overflow-hidden">
+          <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+          <span class="text-2xl mb-3 block">🎁</span>
+          <h3 class="font-serif text-gold-300 font-semibold text-sm mb-2">海雲台商圈</h3>
+          <ul class="text-gray-400 text-xs font-light space-y-1">
+            <li>· 傳統市場：紀念品、小吃</li>
+            <li>· 商店街：化妝品、服飾</li>
+            <li>· 便利商店：24小時營業</li>
+            <li>· 💴 建議備現金</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 必買商品 -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase mb-4">
+        <span class="w-0.5 h-4 bg-gradient-to-b from-gold-500 to-gold-700 rounded-full"></span>
+        必買商品清單
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5">
+          <span class="text-2xl mb-3 block">💄</span>
+          <h4 class="font-serif text-gold-300 font-semibold text-sm mb-3">美妝保養</h4>
+          <ul class="space-y-1.5">
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>雪花秀、後、蘭芝頂級保養</li>
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>可萊絲、春雨、JM 面膜</li>
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>3CE、Etude House 彩妝</li>
+            <li class="flex gap-2 text-xs text-gold-600 font-medium"><span class="text-gold-700">—</span>比台灣便宜 30–50%</li>
+          </ul>
+        </div>
+        <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5">
+          <span class="text-2xl mb-3 block">🍘</span>
+          <h4 class="font-serif text-gold-300 font-semibold text-sm mb-3">韓式零食</h4>
+          <ul class="space-y-1.5">
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>傳統海苔、調味海苔</li>
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>韓式拌飯辣椒醬</li>
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>真空包裝泡菜</li>
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>香蕉牛奶餅乾</li>
+          </ul>
+        </div>
+        <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5">
+          <span class="text-2xl mb-3 block">🎀</span>
+          <h4 class="font-serif text-gold-300 font-semibold text-sm mb-3">特色紀念品</h4>
+          <ul class="space-y-1.5">
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>釜山各景點主題明信片</li>
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>韓服造型娃娃</li>
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>釜山城市主題 T-shirt</li>
+            <li class="flex gap-2 text-xs text-gray-400 font-light"><span class="text-gold-700">—</span>韓式不鏽鋼碗筷</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 購物技巧 -->
+    <div class="mb-4">
+      <div class="flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase mb-4">
+        <span class="w-0.5 h-4 bg-gradient-to-b from-gold-500 to-gold-700 rounded-full"></span>
+        購物實用技巧
+      </div>
+      <div class="space-y-3">
+        <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-gray-300">
+          <span class="text-gold-300 font-medium text-xs flex-shrink-0 min-w-16 mt-0.5">💰 退稅</span>
+          <span class="text-gray-400 text-xs font-light leading-relaxed">單店購物滿 40,500 韓圜（約 NT$900）即可申請退稅，離境前在機場退稅櫃台辦理，最高可退回 7–11% 稅金</span>
+        </div>
+        <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-gray-300">
+          <span class="text-gold-300 font-medium text-xs flex-shrink-0 min-w-16 mt-0.5">💳 刷卡</span>
+          <span class="text-gray-400 text-xs font-light leading-relaxed">大型百貨、連鎖商店普遍接受 Visa、Mastercard；傳統市場多為現金交易，建議隨身備妥韓圜現金</span>
+        </div>
+        <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-gray-300">
+          <span class="text-gold-300 font-medium text-xs flex-shrink-0 min-w-16 mt-0.5">📅 折扣季</span>
+          <span class="text-gray-400 text-xs font-light leading-relaxed">每年 8 月為韓國夏季大折扣季，各大百貨和品牌推出力度最大的優惠活動，是購物的黃金時機</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       TAB: 通訊網路
+       ============================ -->
+  <div id="tel" class="section-panel">
+    <div class="mb-10">
+      <p class="text-gold-700 text-xs tracking-widest uppercase mb-2">Connectivity</p>
+      <h2 class="font-serif text-3xl font-bold text-gold-300 flex items-center gap-4 mb-3">
+        通訊網路
+        <span class="flex-1 h-px bg-gradient-to-r from-gold-500/30 to-transparent"></span>
+      </h2>
+      <p class="text-gray-400 text-sm font-light max-w-xl">韓國網路覆蓋率極高，選擇適合的方案讓旅程保持暢連</p>
+    </div>
+
+    <div class="flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase mb-4">
+      <span class="w-0.5 h-4 bg-gradient-to-b from-gold-500 to-gold-700 rounded-full"></span>
+      網路方案選擇
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5 text-center">
+        <div class="text-2xl mb-2">📶</div>
+        <div class="font-serif text-gold-300 font-semibold text-sm mb-2">SK Telecom</div>
+        <span class="inline-block text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-2.5 py-0.5 mb-2">訊號最佳</span>
+        <p class="text-gray-400 text-xs font-light leading-relaxed">5G 覆蓋率業界最高，地鐵隧道內幾乎無死角，旅遊 SIM 首選</p>
+      </div>
+      <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5 text-center">
+        <div class="text-2xl mb-2">💰</div>
+        <div class="font-serif text-gold-300 font-semibold text-sm mb-2">LG U+</div>
+        <span class="inline-block text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-2.5 py-0.5 mb-2">價格實惠</span>
+        <p class="text-gray-400 text-xs font-light leading-relaxed">方案費用親民，城市熱點區域訊號穩定，預算旅客推薦</p>
+      </div>
+      <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5 text-center">
+        <div class="text-2xl mb-2">✈️</div>
+        <div class="font-serif text-gold-300 font-semibold text-sm mb-2">KT Olleh</div>
+        <span class="inline-block text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-2.5 py-0.5 mb-2">機場租借</span>
+        <p class="text-gray-400 text-xs font-light leading-relaxed">機場租借隨身 WiFi，多人同行最划算，還車方便</p>
+      </div>
+      <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5 text-center">
+        <div class="text-2xl mb-2">🌐</div>
+        <div class="font-serif text-gold-300 font-semibold text-sm mb-2">台灣電信漫遊</div>
+        <span class="inline-block text-xs text-gold-500 bg-gold-500/10 border border-gold-500/20 rounded-full px-2.5 py-0.5 mb-2">最簡便</span>
+        <p class="text-gray-400 text-xs font-light leading-relaxed">出發前開通漫遊，號碼不變，但費用通常較貴</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase mb-4">
+      <span class="w-0.5 h-4 bg-gradient-to-b from-gold-500 to-gold-700 rounded-full"></span>
+      旅遊必備 APP
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="list-row flex items-center gap-3 bg-white/2 border border-gold-500/10 rounded-xl p-3">
+        <div class="w-9 h-9 rounded-lg bg-navy-500 border border-gold-500/20 flex items-center justify-center text-lg flex-shrink-0">🗺️</div>
+        <div><div class="text-gold-300 text-xs font-medium">Google Maps</div><div class="text-gray-500 text-xs">地圖導航</div></div>
+      </div>
+      <div class="list-row flex items-center gap-3 bg-white/2 border border-gold-500/10 rounded-xl p-3">
+        <div class="w-9 h-9 rounded-lg bg-navy-500 border border-gold-500/20 flex items-center justify-center text-lg flex-shrink-0">🏙️</div>
+        <div><div class="text-gold-300 text-xs font-medium">Citymapper</div><div class="text-gray-500 text-xs">城市交通</div></div>
+      </div>
+      <div class="list-row flex items-center gap-3 bg-white/2 border border-gold-500/10 rounded-xl p-3">
+        <div class="w-9 h-9 rounded-lg bg-navy-500 border border-gold-500/20 flex items-center justify-center text-lg flex-shrink-0">🌐</div>
+        <div><div class="text-gold-300 text-xs font-medium">Papago</div><div class="text-gray-500 text-xs">韓文翻譯</div></div>
+      </div>
+      <div class="list-row flex items-center gap-3 bg-white/2 border border-gold-500/10 rounded-xl p-3">
+        <div class="w-9 h-9 rounded-lg bg-navy-500 border border-gold-500/20 flex items-center justify-center text-lg flex-shrink-0">🔤</div>
+        <div><div class="text-gold-300 text-xs font-medium">Google Translate</div><div class="text-gray-500 text-xs">即時翻譯</div></div>
+      </div>
+      <div class="list-row flex items-center gap-3 bg-white/2 border border-gold-500/10 rounded-xl p-3">
+        <div class="w-9 h-9 rounded-lg bg-navy-500 border border-gold-500/20 flex items-center justify-center text-lg flex-shrink-0">🚇</div>
+        <div><div class="text-gold-300 text-xs font-medium">Subway Korea</div><div class="text-gray-500 text-xs">地鐵查詢</div></div>
+      </div>
+      <div class="list-row flex items-center gap-3 bg-white/2 border border-gold-500/10 rounded-xl p-3">
+        <div class="w-9 h-9 rounded-lg bg-navy-500 border border-gold-500/20 flex items-center justify-center text-lg flex-shrink-0">🚌</div>
+        <div><div class="text-gold-300 text-xs font-medium">Bus Korea</div><div class="text-gray-500 text-xs">公車查詢</div></div>
+      </div>
+      <div class="list-row flex items-center gap-3 bg-white/2 border border-gold-500/10 rounded-xl p-3">
+        <div class="w-9 h-9 rounded-lg bg-navy-500 border border-gold-500/20 flex items-center justify-center text-lg flex-shrink-0">🍽️</div>
+        <div><div class="text-gold-300 text-xs font-medium">MangoPlate</div><div class="text-gray-500 text-xs">美食探索</div></div>
+      </div>
+      <div class="list-row flex items-center gap-3 bg-white/2 border border-gold-500/10 rounded-xl p-3">
+        <div class="w-9 h-9 rounded-lg bg-navy-500 border border-gold-500/20 flex items-center justify-center text-lg flex-shrink-0">🛵</div>
+        <div><div class="text-gold-300 text-xs font-medium">Yogiyo</div><div class="text-gray-500 text-xs">外送服務</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       TAB: 語言溝通
+       ============================ -->
+  <div id="lang" class="section-panel">
+    <div class="mb-10">
+      <p class="text-gold-700 text-xs tracking-widest uppercase mb-2">Language & Communication</p>
+      <h2 class="font-serif text-3xl font-bold text-gold-300 flex items-center gap-4 mb-3">
+        語言溝通
+        <span class="flex-1 h-px bg-gradient-to-r from-gold-500/30 to-transparent"></span>
+      </h2>
+      <p class="text-gray-400 text-sm font-light max-w-xl">掌握幾句關鍵韓語，旅程更加順暢，也能拉近與在地人的距離</p>
+    </div>
+
+    <div class="flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase mb-4">
+      <span class="w-0.5 h-4 bg-gradient-to-b from-gold-500 to-gold-700 rounded-full"></span>
+      基本韓語速查卡
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-8">
+      <div class="phrase-card bg-navy-700 border border-gold-500/25 rounded-xl p-4">
+        <div class="font-serif text-gold-300 text-lg mb-1">안녕하세요</div>
+        <div class="text-gray-500 text-xs mb-1.5 tracking-wide">安寧哈誰唷</div>
+        <div class="text-gray-300 text-sm">您好</div>
+      </div>
+      <div class="phrase-card bg-navy-700 border border-gold-500/25 rounded-xl p-4">
+        <div class="font-serif text-gold-300 text-lg mb-1">감사합니다</div>
+        <div class="text-gray-500 text-xs mb-1.5 tracking-wide">甘莎哈米大</div>
+        <div class="text-gray-300 text-sm">謝謝</div>
+      </div>
+      <div class="phrase-card bg-navy-700 border border-gold-500/25 rounded-xl p-4">
+        <div class="font-serif text-gold-300 text-lg mb-1">죄송합니다</div>
+        <div class="text-gray-500 text-xs mb-1.5 tracking-wide">罪送哈米大</div>
+        <div class="text-gray-300 text-sm">對不起</div>
+      </div>
+      <div class="phrase-card bg-navy-700 border border-gold-500/25 rounded-xl p-4">
+        <div class="font-serif text-gold-300 text-lg mb-1">얼마예요?</div>
+        <div class="text-gray-500 text-xs mb-1.5 tracking-wide">偶魯嘛耶唷</div>
+        <div class="text-gray-300 text-sm">多少錢？</div>
+      </div>
+      <div class="phrase-card bg-navy-700 border border-gold-500/25 rounded-xl p-4">
+        <div class="font-serif text-gold-300 text-lg mb-1">맛있어요!</div>
+        <div class="text-gray-500 text-xs mb-1.5 tracking-wide">馬西搜唷</div>
+        <div class="text-gray-300 text-sm">很好吃！</div>
+      </div>
+      <div class="phrase-card bg-navy-700 border border-gold-500/25 rounded-xl p-4">
+        <div class="font-serif text-gold-300 text-lg mb-1">이거 주세요</div>
+        <div class="text-gray-500 text-xs mb-1.5 tracking-wide">依口 朱誰唷</div>
+        <div class="text-gray-300 text-sm">請給我這個</div>
+      </div>
+      <div class="phrase-card bg-navy-700 border border-gold-500/25 rounded-xl p-4">
+        <div class="font-serif text-gold-300 text-lg mb-1">어디예요?</div>
+        <div class="text-gray-500 text-xs mb-1.5 tracking-wide">偶滴耶唷</div>
+        <div class="text-gray-300 text-sm">在哪裡？</div>
+      </div>
+      <div class="phrase-card bg-navy-700 border border-gold-500/25 rounded-xl p-4">
+        <div class="font-serif text-gold-300 text-lg mb-1">화장실</div>
+        <div class="text-gray-500 text-xs mb-1.5 tracking-wide">花藏西</div>
+        <div class="text-gray-300 text-sm">廁所</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase mb-4">
+      <span class="w-0.5 h-4 bg-gradient-to-b from-gold-500 to-gold-700 rounded-full"></span>
+      溝通實用技巧
+    </div>
+    <div class="space-y-3">
+      <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3">
+        <span class="text-gold-300 font-medium text-xs min-w-20 flex-shrink-0 mt-0.5">📱 翻譯 APP</span>
+        <span class="text-gray-400 text-xs font-light leading-relaxed">Papago 對韓文辨識最為精準，支援相機即時翻譯菜單、路牌；Google Translate 可處理對話即時翻譯</span>
+      </div>
+      <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3">
+        <span class="text-gold-300 font-medium text-xs min-w-20 flex-shrink-0 mt-0.5">🖼️ 圖片溝通</span>
+        <span class="text-gray-400 text-xs font-light leading-relaxed">事先在手機截圖保存想吃的食物、想去景點的圖片，遇到語言障礙時直接出示，簡單有效</span>
+      </div>
+      <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3">
+        <span class="text-gold-300 font-medium text-xs min-w-20 flex-shrink-0 mt-0.5">🇬🇧 英語</span>
+        <span class="text-gray-400 text-xs font-light leading-relaxed">觀光景點、大型百貨、餐廳多數具備基本英語能力；傳統市場則以韓語為主，手勢溝通最有效</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       TAB: 文化禮儀
+       ============================ -->
+  <div id="etiq" class="section-panel">
+    <div class="mb-10">
+      <p class="text-gold-700 text-xs tracking-widest uppercase mb-2">Cultural Etiquette</p>
+      <h2 class="font-serif text-3xl font-bold text-gold-300 flex items-center gap-4 mb-3">
+        文化禮儀
+        <span class="flex-1 h-px bg-gradient-to-r from-gold-500/30 to-transparent"></span>
+      </h2>
+      <p class="text-gray-400 text-sm font-light max-w-xl">了解韓國的社會禮儀與習俗，讓您的旅程更加融洽愉快</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+      <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5">
+        <h4 class="text-gold-500 text-xs font-medium tracking-wide mb-4 flex items-center gap-2">🍽️ 用餐禮儀</h4>
+        <ul class="space-y-2.5">
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>等年長者先動筷，才開始用餐</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>接受菜餚或物品時，以雙手表示尊重</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>韓國飲食文化重視共享，多道小菜共桌享用</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>不需要給小費，服務費已包含於餐費中</li>
+        </ul>
+      </div>
+      <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5">
+        <h4 class="text-gold-500 text-xs font-medium tracking-wide mb-4 flex items-center gap-2">🚇 交通禮儀</h4>
+        <ul class="space-y-2.5">
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>主動禮讓老弱婦孺及行動不便者就座</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>地鐵、公車內保持安靜，避免大聲通話</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>搭乘時嚴守「先下後上」原則</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>電扶梯靠右站立，左側保持暢通供人行走</li>
+        </ul>
+      </div>
+      <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5">
+        <h4 class="text-gold-500 text-xs font-medium tracking-wide mb-4 flex items-center gap-2">🏛️ 景點禮儀</h4>
+        <ul class="space-y-2.5">
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>進入寺廟或傳統韓屋前，應脫鞋並保持安靜</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>拍攝當地居民或店家前，先徵得同意</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>垃圾需使用付費垃圾袋，不可隨意丟棄</li>
+        </ul>
+      </div>
+      <div class="card-hover bg-navy-700 border border-gold-500/25 rounded-2xl p-5">
+        <h4 class="text-gold-500 text-xs font-medium tracking-wide mb-4 flex items-center gap-2">🤝 社交禮儀</h4>
+        <ul class="space-y-2.5">
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>以雙手握手或接物，表示對對方的尊重</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>長者優先進出電梯、建築物，禮讓長輩</li>
+          <li class="flex gap-2 text-gray-400 text-xs font-light leading-relaxed"><span class="text-gold-700 mt-0.5 text-xs">▸</span>保持謙遜有禮的態度，微笑以對</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-l-4 border-gold-500 bg-gold-500/5 border border-gold-500/20 rounded-r-xl p-4 text-sm text-gray-300 leading-relaxed">
+      <span class="text-gold-300 font-medium">🌟 文化小提醒</span>｜韓國人重視「눈치（nunchi）」，即察言觀色的能力。觀察在地人怎麼做即可融入，保持微笑通常能獲得最熱情的回應。
+    </div>
+  </div>
+
+  <!-- ============================
+       TAB: 匯率兌換
+       ============================ -->
+  <div id="currency" class="section-panel">
+    <div class="mb-10">
+      <p class="text-gold-700 text-xs tracking-widest uppercase mb-2">Currency & Exchange</p>
+      <h2 class="font-serif text-3xl font-bold text-gold-300 flex items-center gap-4 mb-3">
+        匯率兌換
+        <span class="flex-1 h-px bg-gradient-to-r from-gold-500/30 to-transparent"></span>
+      </h2>
+      <p class="text-gray-400 text-sm font-light max-w-xl">掌握即時匯率與兌換技巧，讓每一分錢都花在刀口上</p>
+    </div>
+
+    <!-- Rate box -->
+    <div class="bg-navy-700 border border-gold-500/25 rounded-2xl p-8 flex flex-col sm:flex-row justify-around items-center gap-6 mb-8" style="box-shadow: 0 0 32px rgba(201,168,76,0.08);">
+      <div class="text-center">
+        <div class="text-gray-400 text-xs mb-1">1 USD ≈</div>
+        <div class="font-serif text-gold-500 text-4xl font-bold">1,350</div>
+        <div class="text-gray-500 text-xs mt-1 tracking-wide">韓圜 KRW</div>
+      </div>
+      <div class="hidden sm:block w-px h-14 bg-gold-500/20"></div>
+      <div class="text-center">
+        <div class="text-gray-400 text-xs mb-1">1 TWD ≈</div>
+        <div class="font-serif text-gold-500 text-4xl font-bold">45</div>
+        <div class="text-gray-500 text-xs mt-1 tracking-wide">韓圜 KRW</div>
+      </div>
+      <div class="hidden sm:block w-px h-14 bg-gold-500/20"></div>
+      <div class="text-center">
+        <div class="text-gray-400 text-xs mb-1">退稅門檻</div>
+        <div class="font-serif text-gold-500 text-4xl font-bold">40,500</div>
+        <div class="text-gray-500 text-xs mt-1 tracking-wide">KRW ≈ NT$900</div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="flex items-center gap-2 text-gold-500 text-xs tracking-widest uppercase mb-4">
+      <span class="w-0.5 h-4 bg-gradient-to-b from-gold-500 to-gold-700 rounded-full"></span>
+      換匯與支付建議
+    </div>
+    <div class="space-y-3 mb-6">
+      <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3">
+        <span class="text-gold-300 font-medium text-xs min-w-20 flex-shrink-0 mt-0.5">🏦 換匯地點</span>
+        <span class="text-gray-400 text-xs font-light leading-relaxed">機場匯率通常較差；市區銀行或換錢所（환전소）匯率更優惠。明洞換錢所在首爾全市最具競爭力</span>
+      </div>
+      <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3">
+        <span class="text-gold-300 font-medium text-xs min-w-20 flex-shrink-0 mt-0.5">💳 信用卡</span>
+        <span class="text-gray-400 text-xs font-light leading-relaxed">大型商場、百貨公司普遍接受 Visa / Mastercard，建議使用「海外無手續費」信用卡以節省費用</span>
+      </div>
+      <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3">
+        <span class="text-gold-300 font-medium text-xs min-w-20 flex-shrink-0 mt-0.5">💵 現金備用</span>
+        <span class="text-gray-400 text-xs font-light leading-relaxed">傳統市場、計程車多需現金，建議隨身備妥 50,000–100,000 KRW（約 NT$1,100–2,200）備用</span>
+      </div>
+      <div class="list-row flex gap-4 bg-white/2 border border-gold-500/10 rounded-xl px-4 py-3">
+        <span class="text-gold-300 font-medium text-xs min-w-20 flex-shrink-0 mt-0.5">🧾 退稅辦理</span>
+        <span class="text-gray-400 text-xs font-light leading-relaxed">購物滿門檻後索取退稅單，於機場搭機前至 Tax Refund 櫃台辦理，可選擇現金或刷回信用卡</span>
+      </div>
+    </div>
+
+    <div class="border-l-4 border-gold-500 bg-gold-500/5 border border-gold-500/20 rounded-r-xl p-4 text-sm text-gray-300 leading-relaxed">
+      <span class="text-gold-300 font-medium">📊 快速換算</span>｜韓圜除以 45 ≈ 台幣。例如：10,000 KRW ≈ NT$222、50,000 KRW ≈ NT$1,111、100,000 KRW ≈ NT$2,222。記住這個公式，購物時快速心算不吃虧！
+    </div>
+  </div>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="bg-navy-900 border-t border-gold-500/20 py-8 text-center"
+        style="background: #060e1f;">
+  <div class="font-serif text-gold-500 text-xl mb-2">🌊 首爾・釜山 旅遊完全手冊</div>
+  <p class="text-gray-600 text-xs tracking-widest">부산에서 즐거운 여행 되세요！祝您在韓國旅途愉快</p>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  function switchTab(id, btn) {
+    // Hide all panels
+    document.querySelectorAll('.section-panel').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    // Deactivate all nav buttons
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    // Show selected panel
+    document.getElementById(id).classList.add('active');
+    // Mark active nav button
+    btn.classList.add('active');
+    // Scroll to content
+    document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+
+</body>
+</html>
